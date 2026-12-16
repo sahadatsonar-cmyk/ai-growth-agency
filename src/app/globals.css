@@ -24,3 +24,44 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Admin Dashboard entrance animations */
+@keyframes adminFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.admin-fade-up {
+  opacity: 0;
+  animation: adminFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.admin-delay-100 {
+  animation-delay: 80ms;
+}
+
+.admin-delay-200 {
+  animation-delay: 140ms;
+}
+
+.admin-delay-300 {
+  animation-delay: 200ms;
+}
+
+.admin-delay-400 {
+  animation-delay: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
