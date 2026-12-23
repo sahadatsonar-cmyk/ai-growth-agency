@@ -1,294 +1,546 @@
-import React from "react";
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
 
 interface ServiceItem {
-  id: string;
   title: string;
+  description: string;
+  result: string;
+}
+
+interface ProjectVideo {
+  label: string;
+  src: string;
+}
+
+interface ProjectScreenshot {
+  src: string;
+  alt: string;
+}
+
+interface ProjectMedia {
+  videos: ProjectVideo[];
+  screenshots: ProjectScreenshot[];
+}
+
+interface Project {
+  title: string;
+  group: "Development" | "Client" | "Concept";
+  category: string;
   description: string;
   highlights: string[];
-  accentClass: string;
-  icon: React.ReactNode;
-}
-
-interface ConceptProject {
-  title: string;
-  category: string;
-  summary: string;
-  capabilities: string[];
-  gradientClass: string;
-}
-
-interface ProcessStep {
-  step: string;
-  title: string;
-  description: string;
-}
-
-interface AgencyPillar {
-  title: string;
-  body: string;
+  liveUrl?: string;
+  githubUrl?: string;
+  accent: string;
+  initials: string;
+  stack: string[];
+  media?: ProjectMedia;
 }
 
 const SERVICES: ServiceItem[] = [
   {
-    id: "3d-web",
-    title: "3D Website Development",
+    title: "Website Development",
     description:
-      "Interactive WebGL experiences engineered with Next.js and Three.js that showcase complex products with fast load times and accessible fallbacks.",
-    highlights: [
-      "Custom Three.js & React Three Fiber scenes",
-      "Performance-budgeted 3D assets",
-      "Responsive layouts with static fallbacks",
-    ],
-    accentClass:
-      "from-cyan-400/20 to-blue-500/20 border-cyan-400/30 text-cyan-300",
-    icon: (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="h-6 w-6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.75}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"
-        />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 12l8-4.5M12 12v9M12 12L4 7.5"
-        />
-      </svg>
-    ),
+      "Fast, responsive digital experiences designed around clear positioning and a focused user journey.",
+    result: "A credible, conversion-ready web presence.",
   },
   {
-    id: "lead-gen",
     title: "Lead Generation",
     description:
-      "Conversion-focused landing architecture, interactive qualification flows, and technical SEO foundations built to turn qualified traffic into inquiries.",
-    highlights: [
-      "High-intent landing page architecture",
-      "Validated lead capture & routing",
-      "Clear conversion event tracking",
-    ],
-    accentClass:
-      "from-blue-400/20 to-indigo-500/20 border-blue-400/30 text-blue-300",
-    icon: (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="h-6 w-6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.75}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M3 17l6-6 4 4 8-8"
-        />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 7h6v6" />
-      </svg>
-    ),
+      "Landing architecture, qualification flows, and technical foundations that turn relevant traffic into inquiries.",
+    result: "Better visibility into acquisition intent.",
   },
   {
-    id: "ai-automation",
     title: "AI Automation",
     description:
-      "Practical AI workflows for lead triage, inquiry enrichment, knowledge retrieval, and internal operations with transparent human oversight.",
-    highlights: [
-      "Automated lead triage & enrichment",
-      "Custom API workflow orchestration",
-      "Human-in-the-loop review safeguards",
-    ],
-    accentClass:
-      "from-violet-400/20 to-fuchsia-500/20 border-violet-400/30 text-violet-300",
-    icon: (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="h-6 w-6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.75}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 4v2m0 12v2M4 12h2m12 0h2m-2.93-5.07l-1.41 1.41M8.34 15.66l-1.41 1.41m0-10.14l1.41 1.41m7.32 7.32l1.41 1.41"
-        />
-        <circle cx="12" cy="12" r="3.5" />
-      </svg>
-    ),
+      "Practical workflows for inquiry handling, knowledge retrieval, operational routines, and internal review.",
+    result: "Less repetitive work with human oversight.",
   },
   {
-    id: "crm-integration",
     title: "CRM Integration",
     description:
-      "Reliable pipelines connecting web forms, spreadsheets, email notifications, and CRM databases so every new lead is logged and actionable immediately.",
-    highlights: [
-      "Zero-drop webhook & API pipelines",
-      "Structured schema mapping",
-      "Instant team email notifications",
-    ],
-    accentClass:
-      "from-fuchsia-400/20 to-cyan-500/20 border-fuchsia-400/30 text-fuchsia-300",
-    icon: (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="h-6 w-6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.75}
-      >
-        <rect x="3" y="4" width="7" height="6" rx="1.5" />
-        <rect x="14" y="4" width="7" height="6" rx="1.5" />
-        <rect x="8.5" y="14" width="7" height="6" rx="1.5" />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M6.5 10v1.5a1 1 0 001 1h9a1 1 0 001-1V10M12 12.5V14"
-        />
-      </svg>
-    ),
+      "Connected forms, pipelines, notifications, and data structures that keep every lead actionable.",
+    result: "Reliable lead routing and record keeping.",
+  },
+  {
+    title: "Paid Media Ads",
+    description:
+      "Campaign landing alignment and structured tracking for focused acquisition programs.",
+    result: "A clearer path from ad to action.",
+  },
+  {
+    title: "Data Analysis",
+    description:
+      "Measurement plans and dashboards that turn website and campaign activity into actionable decisions.",
+    result: "Evidence for improving growth operations.",
+  },
+  {
+    title: "AI Video Generation & Editing",
+    description:
+      "AI-assisted video workflows for campaign concepts, editing support, and repeatable content production.",
+    result: "Faster production of visual campaign assets.",
   },
 ];
 
-const CONCEPT_PROJECTS: ConceptProject[] = [
+const DEVELOPMENT_PROJECTS: Project[] = [
+  {
+    title: "Smart Mudi Dokan",
+    group: "Development",
+    category:
+      "Business Management Software / Retail POS & Inventory Management",
+    description:
+      "A comprehensive retail management platform designed to simplify daily shop operations. It combines point-of-sale, inventory tracking, customer and supplier ledgers, cash management, staff permissions, subscription management, and business performance reporting in one system.",
+    highlights: [
+      "POS & Sales",
+      "Inventory Management",
+      "Customer Ledger",
+      "Cash Management",
+      "Profit & Loss Reports",
+      "Staff Permissions",
+    ],
+    accent: "cyan",
+    initials: "SM",
+    stack: [],
+    media: {
+      videos: [
+        {
+          label: "Smart Mudi Manager Video",
+          src: "/Smart%20mudi/Smart%20mudi%20manager%20video.mp4",
+        },
+      ],
+      screenshots: [
+        { src: "/Smart%20mudi/P-1.png", alt: "Smart Mudi Dokan screenshot 1 of 10" },
+        { src: "/Smart%20mudi/P-2.png", alt: "Smart Mudi Dokan screenshot 2 of 10" },
+        { src: "/Smart%20mudi/P-3.png", alt: "Smart Mudi Dokan screenshot 3 of 10" },
+        { src: "/Smart%20mudi/P-4.png", alt: "Smart Mudi Dokan screenshot 4 of 10" },
+        { src: "/Smart%20mudi/P-5.png", alt: "Smart Mudi Dokan screenshot 5 of 10" },
+        { src: "/Smart%20mudi/P-6.png", alt: "Smart Mudi Dokan screenshot 6 of 10" },
+        { src: "/Smart%20mudi/P-7.png", alt: "Smart Mudi Dokan screenshot 7 of 10" },
+        { src: "/Smart%20mudi/P-8.png", alt: "Smart Mudi Dokan screenshot 8 of 10" },
+        { src: "/Smart%20mudi/P-9.png", alt: "Smart Mudi Dokan screenshot 9 of 10" },
+        { src: "/Smart%20mudi/P-10.png", alt: "Smart Mudi Dokan screenshot 10 of 10" },
+      ],
+    },
+  },
+  {
+    title: "ONONNO",
+    group: "Development",
+    category: "EdTech / AI-Powered Learning Management System",
+    description:
+      "ONONNO is an integrated Islamic and academic learning platform designed to support students through structured education, interactive learning experiences, and AI-assisted study tools. It combines student learning dashboards with a comprehensive administration workspace for curriculum management, AI content generation, PDF-based content import, lesson review and publishing, user management, analytics, and platform administration.",
+    highlights: [
+      "Islamic & Quran Learning",
+      "Structured Academic Learning",
+      "Interactive Kids Learning",
+      "AI-Assisted Study & Content Generation",
+      "PDF-Based Curriculum Import",
+      "Curriculum, Chapter & Lesson Management",
+      "Student & Admin Dashboards",
+      "Role-Based User Management",
+      "Learning Analytics & Announcements",
+    ],
+    liveUrl: "https://ononno-two.vercel.app/",
+    accent: "emerald",
+    initials: "ON",
+    stack: [],
+    media: {
+      videos: [
+        { label: "Primary Video", src: "/ononno/Ononno%20video.mp4" },
+        { label: "Additional Video", src: "/ononno/Ononno%20video-2.mp4" },
+      ],
+      screenshots: [
+        { src: "/ononno/P-1.png", alt: "ONONNO platform screenshot 1 of 7" },
+        { src: "/ononno/P-2.png", alt: "ONONNO platform screenshot 2 of 7" },
+        { src: "/ononno/P-3.png", alt: "ONONNO platform screenshot 3 of 7" },
+        { src: "/ononno/P-4.png", alt: "ONONNO platform screenshot 4 of 7" },
+        { src: "/ononno/P-5.png", alt: "ONONNO platform screenshot 5 of 7" },
+        { src: "/ononno/P-6.png", alt: "ONONNO platform screenshot 6 of 7" },
+        { src: "/ononno/P-7.png", alt: "ONONNO platform screenshot 7 of 7" },
+      ],
+    },
+  },
+  {
+    title: "Chakri Khujhi",
+    group: "Development",
+    category: "Recruitment / HR Tech / AI-Powered Job Portal",
+    description:
+      "Chakri Khujhi is an AI-assisted recruitment platform designed to connect job seekers with companies across Bangladesh. It provides job discovery, category-based search, advanced filtering, company registration, and an AI career assistant to help candidates with resume preparation, interview guidance, and career development.",
+    highlights: [
+      "Job Search & Advanced Filtering",
+      "Job Categories & Listings",
+      "Job Seeker and Company Registration",
+      "Company Hiring Portal",
+      "Job Application Interface",
+      "AI-Powered Career Assistant",
+      "Resume & Interview Guidance",
+      "Responsive Job Portal Experience",
+    ],
+    liveUrl: "https://chakri-khuji.vercel.app/",
+    accent: "blue",
+    initials: "CK",
+    stack: [],
+    media: {
+      videos: [
+        {
+          label: "Chakri Khujhi Video",
+          src: "/Chkari/Chakri-khuji%20video.mp4",
+        },
+      ],
+      screenshots: [
+        { src: "/Chkari/p-1.png", alt: "Chakri Khujhi screenshot 1 of 9" },
+        { src: "/Chkari/p-2.png", alt: "Chakri Khujhi screenshot 2 of 9" },
+        { src: "/Chkari/p-3.png", alt: "Chakri Khujhi screenshot 3 of 9" },
+        { src: "/Chkari/p-4.png", alt: "Chakri Khujhi screenshot 4 of 9" },
+        { src: "/Chkari/p-5.png", alt: "Chakri Khujhi screenshot 5 of 9" },
+        { src: "/Chkari/p-6.png", alt: "Chakri Khujhi screenshot 6 of 9" },
+        { src: "/Chkari/p-7.png", alt: "Chakri Khujhi screenshot 7 of 9" },
+        { src: "/Chkari/p-8.png", alt: "Chakri Khujhi screenshot 8 of 9" },
+        { src: "/Chkari/p-9.png", alt: "Chakri Khujhi screenshot 9 of 9" },
+      ],
+    },
+  },
+  {
+    title: "Get Me a Chai",
+    group: "Development",
+    category: "Creator Economy / FinTech / Creator Support Platform",
+    description:
+      "Get Me a Chai is a creator-support platform built for Bangladesh, enabling content creators to receive direct financial support from their audiences. It provides creator registration, personalized profile links, and local payment support through bKash and Nagad, making it easier for supporters to contribute to their favorite creators.",
+    highlights: [
+      "Creator Registration & Profile Creation",
+      "Custom Username & Profile URL",
+      "Direct Creator Support",
+      "bKash & Nagad Payment Support",
+      "Bengali-Language UX",
+      "Light & Dark Theme",
+      "Responsive Web Interface",
+    ],
+    liveUrl: "https://getmeachai-kappa.vercel.app/",
+    accent: "amber",
+    initials: "MC",
+    stack: [],
+    media: {
+      videos: [
+        {
+          label: "Get Me a Chai Video",
+          src: "/Get%20me%20a%20chai/Getme%20a%20chai%20video.mp4",
+        },
+      ],
+      screenshots: [
+        { src: "/Get%20me%20a%20chai/p-1.png", alt: "Get Me a Chai screenshot 1 of 4" },
+        { src: "/Get%20me%20a%20chai/p-2.png", alt: "Get Me a Chai screenshot 2 of 4" },
+        { src: "/Get%20me%20a%20chai/p-3.png", alt: "Get Me a Chai screenshot 3 of 4" },
+        { src: "/Get%20me%20a%20chai/p-4.png", alt: "Get Me a Chai screenshot 4 of 4" },
+      ],
+    },
+  },
+  {
+    title: "SecureNexus",
+    group: "Development",
+    category: "SaaS / Dashboard & Administration Platform",
+    description:
+      "SecureNexus is a SaaS-style management platform featuring a centralized user dashboard, account activity tracking, subscription management, billing history, and administrative controls. It provides role-based user management, system status monitoring, account settings, and operational tools through a modern dashboard interface.",
+    highlights: [
+      "User Authentication Interface",
+      "Centralized Dashboard",
+      "User Growth & Role Analytics",
+      "Activity Log",
+      "Subscription & Billing Management",
+      "Payment Method Management",
+      "Profile & Password Settings",
+      "Admin Control Panel",
+      "Role-Based User Management",
+      "Maintenance Mode & Cache Management",
+      "Light & Dark Theme",
+    ],
+    liveUrl: "https://securenexus-final.vercel.app/",
+    accent: "violet",
+    initials: "SN",
+    stack: [],
+    media: {
+      videos: [
+        {
+          label: "SecureNexus Video",
+          src: "/SecureNexus/Securenexus%20video.mp4",
+        },
+      ],
+      screenshots: [
+        { src: "/SecureNexus/p-1.png", alt: "SecureNexus screenshot 1 of 5" },
+        { src: "/SecureNexus/p-2.png", alt: "SecureNexus screenshot 2 of 5" },
+        { src: "/SecureNexus/p-3.png", alt: "SecureNexus screenshot 3 of 5" },
+        { src: "/SecureNexus/p-4.png", alt: "SecureNexus screenshot 4 of 5" },
+        { src: "/SecureNexus/p-5.png", alt: "SecureNexus screenshot 5 of 5" },
+      ],
+    },
+  },
+  {
+    title: "AgentOS",
+    group: "Development",
+    category: "AI / Autonomous Agent Platform",
+    description:
+      "AgentOS is an autonomous AI agent platform designed to interpret natural-language goals, plan tasks, execute actions, observe outcomes, and verify results. Its proposed workflow includes recovery and replanning, human approval for high-risk actions, live activity monitoring, session memory, and coding assistance.",
+    highlights: [
+      "Natural-Language Task Interface",
+      "Autonomous Task Planning",
+      "Plan & Execute Workflow",
+      "Observe, Verify & Recover",
+      "Human-in-the-Loop Approval",
+      "Live Activity Monitoring",
+      "Session Memory",
+      "AI Coding Agent Interface",
+    ],
+    liveUrl: "https://agent-os-web-zeta.vercel.app/",
+    accent: "fuchsia",
+    initials: "AO",
+    stack: [],
+    media: {
+      videos: [
+        { label: "AgentOS Video", src: "/AgentOS/AgentOS%20video.mp4" },
+      ],
+      screenshots: [
+        { src: "/AgentOS/p-1.png", alt: "AgentOS screenshot 1 of 2" },
+        { src: "/AgentOS/p-2.png", alt: "AgentOS screenshot 2 of 2" },
+      ],
+    },
+  },
+  {
+    title: "Sahadat Portfolio",
+    group: "Development",
+    category: "Personal Portfolio / Developer Portfolio",
+    description:
+      "A personal developer portfolio designed to present Sahadat Hossain's technical skills, development journey, and software projects. The platform features a modern interactive interface with dedicated sections for personal introduction, technology stack, project showcases, professional experience, education, video CV, and contact opportunities.",
+    highlights: [
+      "Personal Developer Profile",
+      "Technical Skills & Technology Stack",
+      "Project Portfolio with Live Demo Links",
+      "Development Journey & Education Timeline",
+      "90-Second Video CV",
+      "Resume & Hiring CTA",
+      "Contact Form",
+      "GitHub & LinkedIn Integration",
+      "Responsive Dark-Themed Interface",
+    ],
+    liveUrl: "https://sahadat-portfolio.vercel.app/",
+    accent: "cyan",
+    initials: "SP",
+    stack: [],
+    media: {
+      videos: [
+        { label: "Portfolio Video", src: "/Portfolio/Portfolio%20video.mp4" },
+      ],
+      screenshots: [
+        { src: "/Portfolio/p-1.png", alt: "Sahadat Portfolio screenshot 1 of 5" },
+        { src: "/Portfolio/p-2.png", alt: "Sahadat Portfolio screenshot 2 of 5" },
+        { src: "/Portfolio/p-3.png", alt: "Sahadat Portfolio screenshot 3 of 5" },
+        { src: "/Portfolio/p-4.png", alt: "Sahadat Portfolio screenshot 4 of 5" },
+        { src: "/Portfolio/p-5.png", alt: "Sahadat Portfolio screenshot 5 of 5" },
+      ],
+    },
+  },
+  {
+    title: "AI Growth Agency",
+    group: "Development",
+    category: "Digital Growth Agency / AI Solutions",
+    description:
+      "AI Growth Agency helps businesses attract customers, convert opportunities, and automate business operations through modern digital solutions.",
+    highlights: [
+      "Customer Acquisition",
+      "Opportunity Conversion",
+      "Business Automation",
+    ],
+    liveUrl: "https://ai-growth-agency2.vercel.app/",
+    accent: "cyan",
+    initials: "AG",
+    stack: [],
+    media: {
+      videos: [
+        {
+          label: "AI Agency Video",
+          src: "/AI%20agency/AI%20agency%20video.mp4",
+        },
+        {
+          label: "Screen Recording 2026-12-20 140205",
+          src: "/AI%20agency/Screen%20Recording%202026-12-20%20140205.mp4",
+        },
+        {
+          label: "Screen Recording 2026-12-20 140250",
+          src: "/AI%20agency/Screen%20Recording%202026-12-20%20140250.mp4",
+        },
+      ],
+      screenshots: [
+        {
+          src: "/AI%20agency/p-1.png",
+          alt: "AI Growth Agency website screenshot 1 of 4",
+        },
+        {
+          src: "/AI%20agency/p-2.png",
+          alt: "AI Growth Agency website screenshot 2 of 4",
+        },
+        {
+          src: "/AI%20agency/p-3.png",
+          alt: "AI Growth Agency website screenshot 3 of 4",
+        },
+        {
+          src: "/AI%20agency/p-4.png",
+          alt: "AI Growth Agency website screenshot 4 of 4",
+        },
+      ],
+    },
+  },
+];
+
+const CLIENT_PROJECTS: Project[] = [
+  {
+    title: "Client Website",
+    group: "Client",
+    category: "Client Website",
+    description:
+      "A client website showcased with its supplied project video and screenshots.",
+    highlights: [],
+    accent: "blue",
+    initials: "CW",
+    stack: [],
+    media: {
+      videos: [
+        {
+          label: "Client Video",
+          src: "/Client%20video/Client.mp4",
+        },
+      ],
+      screenshots: [
+        {
+          src: "/Client%20video/p-1.png",
+          alt: "Client Website screenshot 1 of 4",
+        },
+        {
+          src: "/Client%20video/p-2.png",
+          alt: "Client Website screenshot 2 of 4",
+        },
+        {
+          src: "/Client%20video/p-3.png",
+          alt: "Client Website screenshot 3 of 4",
+        },
+        {
+          src: "/Client%20video/p-4.png",
+          alt: "Client Website screenshot 4 of 4",
+        },
+      ],
+    },
+  },
+];
+
+const CONCEPT_PROJECTS: Project[] = [
   {
     title: "Aether Robotics Showcase",
+    group: "Concept",
     category: "3D Product Experience",
-    summary:
+    description:
       "Concept interactive launch site featuring a real-time WebGL hardware preview, guided specification layers, and an embedded enterprise demo funnel.",
-    capabilities: ["Three.js", "Next.js App Router", "Lead Routing"],
-    gradientClass: "from-cyan-500/20 via-blue-600/10 to-transparent",
+    highlights: ["Three.js", "Next.js App Router", "Lead Routing"],
+    accent: "cyan",
+    initials: "AR",
+    stack: ["Three.js", "Next.js App Router", "Lead Routing"],
   },
   {
     title: "PulseFlow B2B Funnel",
+    group: "Concept",
     category: "Lead Generation & CRM Sync",
-    summary:
+    description:
       "Concept qualification architecture connecting interactive scoping inputs directly to structured spreadsheet logging and instant team email alerts.",
-    capabilities: ["Form Validation", "Sheets & Email Sync", "Conversion UX"],
-    gradientClass: "from-indigo-500/20 via-violet-600/10 to-transparent",
+    highlights: ["Form Validation", "Sheets & Email Sync", "Conversion UX"],
+    accent: "violet",
+    initials: "PF",
+    stack: ["Form Validation", "Sheets & Email Sync", "Conversion UX"],
   },
   {
     title: "NexusOps Support Copilot",
+    group: "Concept",
     category: "AI Workflow Automation",
-    summary:
+    description:
       "Concept operations portal combining automated inquiry categorization, draft response generation, and CRM pipeline updates with manual approval.",
-    capabilities: ["AI Triage", "API Webhooks", "TypeScript"],
-    gradientClass: "from-fuchsia-500/20 via-purple-600/10 to-transparent",
+    highlights: ["AI Triage", "API Webhooks", "TypeScript"],
+    accent: "fuchsia",
+    initials: "NO",
+    stack: ["AI Triage", "API Webhooks", "TypeScript"],
   },
 ];
 
-const PROCESS_STEPS: ProcessStep[] = [
-  {
-    step: "01",
-    title: "Discovery & Architecture",
-    description:
-      "We audit your offer, buyer journey, and existing tools to map the highest-leverage web, 3D, and automation architecture.",
-  },
-  {
-    step: "02",
-    title: "3D & Frontend Engineering",
-    description:
-      "We build fast, accessible Next.js interfaces with selective WebGL visuals and clean responsive fallbacks across devices.",
-  },
-  {
-    step: "03",
-    title: "AI & CRM Wiring",
-    description:
-      "We connect lead capture endpoints directly to your CRM, spreadsheets, notifications, and AI enrichment workflows.",
-  },
-  {
-    step: "04",
-    title: "Verification & Launch",
-    description:
-      "Every form submission, accessibility state, and performance budget is verified before production launch and handoff.",
-  },
+const ALL_PROJECTS = [
+  ...DEVELOPMENT_PROJECTS,
+  ...CLIENT_PROJECTS,
+  ...CONCEPT_PROJECTS,
 ];
+const FEATURED_PROJECTS = DEVELOPMENT_PROJECTS.filter(
+  (project): project is Project & { liveUrl: string } =>
+    Boolean(project.liveUrl),
+).slice(0, 3);
 
-const AGENCY_PILLARS: AgencyPillar[] = [
-  {
-    title: "Production TypeScript",
-    body: "Maintainable Next.js App Router codebases built without bloated third-party runtime overhead.",
-  },
-  {
-    title: "Resilient Pipelines",
-    body: "Lead capture connected directly to API routes, spreadsheets, and real-time email alerts.",
-  },
-  {
-    title: "Accessible by Default",
-    body: "Semantic landmarks, keyboard focus states, reduced-motion support, and WebGL fallbacks.",
-  },
-  {
-    title: "Selective 3D Craft",
-    body: "Purpose-built Three.js scenes that elevate brand authority without sacrificing page speed.",
-  },
-];
+function accentClasses(accent: string): string {
+  const map: Record<string, string> = {
+    cyan: "from-cyan-500/25 via-blue-600/10",
+    emerald: "from-emerald-500/25 via-teal-600/10",
+    blue: "from-blue-500/25 via-indigo-600/10",
+    amber: "from-amber-500/20 via-orange-600/10",
+    violet: "from-violet-500/25 via-purple-600/10",
+    fuchsia: "from-fuchsia-500/25 via-pink-600/10",
+  };
+  return map[accent] ?? map.cyan;
+}
+
+function featuredSummary(description: string): string {
+  const sentenceEnd = description.indexOf(". ");
+  return sentenceEnd === -1
+    ? description
+    : description.slice(0, sentenceEnd + 1);
+}
 
 export function ServiceHighlights() {
   return (
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="scroll-reveal relative scroll-mt-24 overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
-            Core Capabilities
-          </p>
-          <h2
-            id="services-heading"
-            className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl"
-          >
-            Engineering That Connects{" "}
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-fuchsia-400 bg-clip-text text-transparent">
-              Design to Pipeline
-            </span>
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-300">
-            Four focused disciplines built to elevate brand credibility, capture
-            qualified leads, and automate follow-through.
+        <div className="grid gap-6 lg:grid-cols-[1fr_0.45fr] lg:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+              Core capabilities
+            </p>
+            <h2
+              id="services-heading"
+              className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl"
+            >
+              One connected growth system.
+            </h2>
+          </div>
+          <p className="max-w-md text-base leading-7 text-slate-300 lg:justify-self-end">
+            Strategy, development, acquisition, and automation aligned around a
+            clear business objective.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {SERVICES.map((service) => (
+        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((service, index) => (
             <article
-              key={service.id}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#080d21]/75 p-7 backdrop-blur-md transition duration-300 hover:border-cyan-400/40 hover:bg-[#0b122b]/90 motion-reduce:transition-none"
+              key={service.title}
+              className="group min-h-[280px] bg-[#090d20]/95 p-7 transition hover:bg-[#0d1429] sm:p-8"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-gradient-to-br from-cyan-500/10 to-fuchsia-500/10 blur-2xl"
-              />
-              <div
-                className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border bg-gradient-to-br ${service.accentClass}`}
-              >
-                {service.icon}
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold tracking-[0.18em] text-slate-500">
+                  0{index + 1}
+                </span>
+                <span className="h-px w-12 bg-gradient-to-r from-cyan-400/60 to-transparent" />
               </div>
-              <h3 className="mt-5 text-xl font-semibold text-white">
+              <h3 className="mt-8 text-xl font-semibold text-white">
                 {service.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              <p className="mt-3 text-sm leading-7 text-slate-300">
                 {service.description}
               </p>
-              <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm text-slate-300">
-                {service.highlights.map((point) => (
-                  <li key={point} className="flex items-center gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-cyan-400"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-6 border-t border-white/[0.08] pt-5 text-xs font-semibold leading-5 text-cyan-200">
+                {service.result}
+              </p>
             </article>
           ))}
         </div>
@@ -297,103 +549,92 @@ export function ServiceHighlights() {
   );
 }
 
-export function PortfolioSection() {
+export function FeaturedProjectsSection() {
   return (
     <section
-      id="portfolio"
-      aria-labelledby="portfolio-heading"
-      className="relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      id="featured-projects"
+      aria-labelledby="featured-projects-heading"
+      className="scroll-reveal relative isolate overflow-hidden border-y border-white/[0.06] bg-[#070b19] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fuchsia-400">
-              Concept Showcase
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_0%,rgba(34,211,238,0.08),transparent_38%),radial-gradient(ellipse_at_88%_100%,rgba(124,58,237,0.1),transparent_40%)]"
+      />
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid gap-6 lg:grid-cols-[1fr_0.55fr] lg:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+              Work in progress
             </p>
             <h2
-              id="portfolio-heading"
-              className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+              id="featured-projects-heading"
+              className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl"
             >
-              Interactive Concept Projects
+              Featured Projects
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300">
-              Original concept builds demonstrating how we combine 3D web
-              experiences, lead capture architecture, and CRM automation.
-            </p>
           </div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-300">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-fuchsia-400"
-            />
-            All entries shown are original concept projects
-          </span>
+          <p className="max-w-lg text-sm leading-7 text-slate-300 lg:justify-self-end sm:text-base">
+            Three owned projects with existing live demos. Each is still in
+            development; the complete index below includes eight owned
+            projects, one client project, and three concepts.
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {CONCEPT_PROJECTS.map((project) => (
+        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {FEATURED_PROJECTS.map((project, index) => (
             <article
               key={project.title}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#080d21]/75 p-6 backdrop-blur-md transition hover:border-fuchsia-400/40 motion-reduce:transition-none"
+              className="group overflow-hidden rounded-3xl border border-white/[0.09] bg-[#090e20] transition-colors duration-300 hover:border-cyan-200/25 hover:bg-[#0b1228]"
             >
-              <div>
+              <div
+                className={`relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-gradient-to-br ${accentClasses(project.accent)} to-[#030611]`}
+              >
                 <div
-                  className={`relative mb-6 flex h-44 flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br ${project.gradientClass} p-4`}
+                  aria-hidden="true"
+                  className="hero-grid absolute inset-0 opacity-20"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.09),transparent_44%)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="relative font-semibold tracking-[-0.08em] text-white/85 drop-shadow-[0_0_28px_rgba(103,232,249,0.25)] text-7xl sm:text-8xl"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-200">
-                      Concept Project
-                    </span>
-                    <span className="text-xs font-medium text-slate-300">
-                      {project.category}
-                    </span>
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="h-16 w-full rounded-lg border border-white/10 bg-[#040714]/60 p-3"
-                  >
-                    <div className="h-2 w-1/3 rounded bg-cyan-400/40" />
-                    <div className="mt-2 h-2 w-2/3 rounded bg-white/15" />
-                    <div className="mt-2 h-2 w-1/2 rounded bg-fuchsia-400/30" />
-                  </div>
-                </div>
-
-                <h3 className="text-xl font-semibold text-white">
-                  {project.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  {project.summary}
-                </p>
+                  {project.initials}
+                </span>
+                <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-[#050816]/65 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-300">
+                  {String(index + 1).padStart(2, "0")} / 03
+                </span>
+                <span className="absolute bottom-4 right-4 rounded-full border border-white/15 bg-[#050816]/75 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                  Preview not supplied
+                </span>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                <div className="flex flex-wrap gap-2">
-                  {project.capabilities.map((cap) => (
-                    <span
-                      key={cap}
-                      className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-slate-300"
-                    >
-                      {cap}
-                    </span>
-                  ))}
+              <div className="p-6 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="rounded-full border border-amber-300/25 bg-amber-300/[0.08] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.13em] text-amber-100">
+                    In Development
+                  </span>
+                  <span className="text-xs font-medium text-slate-400">
+                    {project.category}
+                  </span>
                 </div>
+                <h3 className="mt-5 text-2xl font-semibold tracking-tight text-white">
+                  {project.title}
+                </h3>
+                <p className="mt-3 min-h-[5.5rem] text-sm leading-7 text-slate-300">
+                  {featuredSummary(project.description)}
+                </p>
                 <a
-                  href="#contact"
-                  className="inline-flex items-center gap-1 rounded text-xs font-semibold text-cyan-300 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm font-semibold text-white transition hover:border-cyan-200/40 hover:bg-cyan-200/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                 >
-                  <span>Request Similar Build</span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    className="h-3.5 w-3.5"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                  View {project.title} live demo
+                  <span aria-hidden="true">↗</span>
+                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </div>
             </article>
@@ -404,44 +645,474 @@ export function PortfolioSection() {
   );
 }
 
+export function PortfolioSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [activeScreenshotIndex, setActiveScreenshotIndex] = useState(0);
+  const [announcement, setAnnouncement] = useState("");
+  const project = ALL_PROJECTS[activeIndex];
+  const media = project.media;
+  const currentVideo = media
+    ? (media.videos[activeVideoIndex] ?? media.videos[0])
+    : null;
+  const currentScreenshot = media
+    ? (media.screenshots[activeScreenshotIndex] ?? media.screenshots[0])
+    : null;
+
+  const selectProject = (index: number) => {
+    setActiveIndex(index);
+    setActiveVideoIndex(0);
+    setActiveScreenshotIndex(0);
+    setAnnouncement(
+      `Project ${String(index + 1).padStart(2, "0")} of ${ALL_PROJECTS.length}: ${ALL_PROJECTS[index].title}`,
+    );
+  };
+  const previous = () =>
+    selectProject(
+      (activeIndex - 1 + ALL_PROJECTS.length) % ALL_PROJECTS.length,
+    );
+  const next = () => selectProject((activeIndex + 1) % ALL_PROJECTS.length);
+
+  const previousScreenshot = () => {
+    if (!media) return;
+    setActiveScreenshotIndex(
+      (prev) =>
+        (prev - 1 + media.screenshots.length) % media.screenshots.length,
+    );
+  };
+
+  const nextScreenshot = () => {
+    if (!media) return;
+    setActiveScreenshotIndex((prev) => (prev + 1) % media.screenshots.length);
+  };
+
+  return (
+    <section
+      id="portfolio"
+      aria-labelledby="portfolio-heading"
+      className="scroll-reveal relative scroll-mt-24 overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-6 lg:grid-cols-[1fr_0.45fr] lg:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+              Complete project index
+            </p>
+            <h2
+              id="portfolio-heading"
+              className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-6xl"
+            >
+              All twelve projects, in one index.
+            </h2>
+          </div>
+          <p className="max-w-md text-base leading-7 text-slate-300 lg:justify-self-end">
+            Browse eight owned projects, one client project, and three
+            concepts.
+          </p>
+        </div>
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </p>
+
+        <div className="mt-12 grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
+          <aside
+            aria-label="Project index"
+            className="lg:sticky lg:top-24 lg:h-fit"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                Project index
+              </p>
+              <span className="text-xs text-slate-500">
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {ALL_PROJECTS.length}
+              </span>
+            </div>
+            <div className="mt-2 hidden lg:block">
+              {ALL_PROJECTS.map((item, index) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => selectProject(index)}
+                  aria-current={index === activeIndex ? "true" : undefined}
+                  className={`flex w-full items-center gap-3 border-b border-white/[0.07] px-1 py-3 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${index === activeIndex ? "text-white" : "text-slate-400 hover:text-slate-200"}`}
+                >
+                  <span className="w-6 text-xs font-semibold text-cyan-300">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="line-clamp-2">{item.title}</span>
+                </button>
+              ))}
+            </div>
+            <label className="mt-4 block lg:hidden">
+              <span className="sr-only">Select project</span>
+              <select
+                value={activeIndex}
+                onChange={(event) => selectProject(Number(event.target.value))}
+                className="min-h-12 w-full rounded-xl border border-white/10 bg-[#09101f] px-4 text-sm text-white outline-none focus:border-cyan-400"
+              >
+                {ALL_PROJECTS.map((item, index) => (
+                  <option key={item.title} value={index}>
+                    {String(index + 1).padStart(2, "0")} — {item.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </aside>
+
+          <article className="min-w-0 overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#080d20]/95 shadow-[0_24px_70px_rgba(2,6,23,0.45)]">
+            {media && currentVideo && currentScreenshot ? (
+              <div
+                key={`media-${project.title}`}
+                className={`portfolio-project-transition relative border-b border-white/[0.08] bg-gradient-to-br ${accentClasses(project.accent)} to-[#050816] p-4 sm:p-6 lg:p-8`}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_14%,rgba(34,211,238,0.12),transparent_36%),radial-gradient(circle_at_12%_86%,rgba(16,185,129,0.1),transparent_36%)]"
+                />
+                <div className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+                  {/* Main Video Area */}
+                  <div className="min-w-0">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-cyan-300"
+                          aria-hidden="true"
+                        />
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-200">
+                          Project Video
+                        </span>
+                      </div>
+                      <span className="rounded-full border border-cyan-300/25 bg-[#050816]/75 px-2.5 py-0.5 text-[11px] font-medium text-cyan-200">
+                        {currentVideo.label}
+                      </span>
+                    </div>
+
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-[#030612] shadow-[0_20px_50px_rgba(2,6,23,0.65)]">
+                      <video
+                        key={currentVideo.src}
+                        src={currentVideo.src}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={`${project.title} — ${currentVideo.label}`}
+                        className="h-full w-full object-contain"
+                      >
+                        Your browser does not support HTML5 video playback.
+                      </video>
+                    </div>
+
+                    {media.videos.length > 1 && (
+                      <div
+                        role="group"
+                        aria-label={`${project.title} video switcher`}
+                        className="mt-3 flex flex-wrap items-center gap-2"
+                      >
+                        {media.videos.map((video, index) => {
+                          const isSelected = index === activeVideoIndex;
+                          return (
+                            <button
+                              key={video.src}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() => setActiveVideoIndex(index)}
+                              className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
+                                isSelected
+                                  ? "border-cyan-300/60 bg-cyan-400/15 text-white shadow-[0_0_20px_rgba(34,211,238,0.18)]"
+                                  : "border-white/15 bg-[#050816]/70 text-slate-300 hover:border-white/30 hover:text-white"
+                              }`}
+                            >
+                              <span className="text-[10px] tracking-[0.14em] text-cyan-300">
+                                0{index + 1}
+                              </span>
+                              <span>{video.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Screenshot Carousel */}
+                  <div className="min-w-0">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-200">
+                        Screenshots
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span
+                          aria-live="polite"
+                          className="text-xs font-medium text-slate-300"
+                        >
+                          {activeScreenshotIndex + 1} /{" "}
+                          {media.screenshots.length}
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={previousScreenshot}
+                            aria-label="Previous screenshot"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#050816]/75 text-xs text-slate-200 transition hover:border-cyan-300/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                          >
+                            ←
+                          </button>
+                          <button
+                            type="button"
+                            onClick={nextScreenshot}
+                            aria-label="Next screenshot"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#050816]/75 text-xs text-slate-200 transition hover:border-cyan-300/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                          >
+                            →
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      key={currentScreenshot.src}
+                      className="portfolio-project-transition relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#040714] shadow-[0_18px_45px_rgba(2,6,23,0.6)]"
+                    >
+                      <Image
+                        src={currentScreenshot.src}
+                        alt={currentScreenshot.alt}
+                        fill
+                        sizes="(max-width: 767px) 100vw, (max-width: 1279px) 46vw, 390px"
+                        className="object-contain"
+                      />
+                    </div>
+
+                    <div
+                      role="group"
+                      aria-label={`${project.title} screenshot thumbnails`}
+                      className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7"
+                    >
+                      {media.screenshots.map((screenshot, index) => {
+                        const isSelected = index === activeScreenshotIndex;
+                        return (
+                          <button
+                            key={screenshot.src}
+                            type="button"
+                            aria-label={`View screenshot ${index + 1} of ${media.screenshots.length}`}
+                            aria-current={isSelected ? "true" : undefined}
+                            onClick={() => setActiveScreenshotIndex(index)}
+                            className={`group relative aspect-[16/10] w-full overflow-hidden rounded-lg border bg-[#040714] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
+                              isSelected
+                                ? "border-cyan-300 ring-2 ring-cyan-400/30"
+                                : "border-white/15 opacity-70 hover:border-white/35 hover:opacity-100"
+                            }`}
+                          >
+                            <Image
+                              src={screenshot.src}
+                              alt=""
+                              fill
+                              sizes="96px"
+                              className="object-cover object-top"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div
+                key={`preview-${project.title}`}
+                className={`portfolio-project-transition relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-gradient-to-br ${accentClasses(project.accent)} to-[#050816] sm:aspect-[16/8]`}
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_72%_24%,rgba(255,255,255,0.12),transparent_18%),linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:auto,48px_48px,48px_48px]"
+                />
+                <div className="relative w-[82%] rounded-2xl border border-white/10 bg-[#060a16]/75 p-4 shadow-[0_30px_90px_rgba(2,6,23,0.65)] backdrop-blur-md sm:w-[72%] sm:p-6">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                      Project media coming soon
+                    </span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-xs font-bold text-white">
+                      {project.initials}
+                    </span>
+                  </div>
+                  <div className="mt-4 grid grid-cols-[1fr_0.38fr] gap-3">
+                    <div className="flex h-24 items-end rounded-lg border border-white/[0.07] bg-white/[0.035] p-3">
+                      <span className="text-xs font-medium text-slate-400">
+                        {project.title}
+                      </span>
+                    </div>
+                    <div className="h-24 rounded-lg border border-cyan-300/10 bg-cyan-300/[0.04]" />
+                  </div>
+                </div>
+                <div className="absolute bottom-5 left-5 rounded-full border border-white/10 bg-[#050816]/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-300 backdrop-blur-md">
+                  Project media coming soon
+                </div>
+              </div>
+            )}
+
+            <div
+              key={`details-${project.title}`}
+              className="portfolio-project-transition grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_0.42fr] lg:p-10"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-200">
+                    {project.group === "Development"
+                      ? "In Development"
+                      : project.group === "Client"
+                        ? "Client Project"
+                        : "Concept Project"}
+                  </span>
+                  <span className="text-xs text-slate-500">
+                    {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                    {ALL_PROJECTS.length}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-sm font-medium text-cyan-300">
+                  {project.category}
+                </p>
+                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
+                  {project.description}
+                </p>
+
+                {project.highlights.length > 0 && (
+                  <div className="mt-8">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                      Key highlights
+                    </p>
+                    <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                      {project.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="border-l border-cyan-400/30 pl-3 text-sm leading-6 text-slate-300"
+                        >
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <div className="border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                  Technology
+                </p>
+                {project.stack.length > 0 ? (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.stack.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-slate-300"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-4 text-sm leading-6 text-slate-400">
+                    Verified project stack not supplied.
+                  </p>
+                )}
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                    >
+                      Live Demo
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-sm font-semibold text-white"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-white/[0.08] px-6 py-4 sm:px-8">
+              <button
+                type="button"
+                onClick={previous}
+                className="min-h-11 rounded-lg px-2 text-sm text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                ← Previous
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                className="min-h-11 rounded-lg px-2 text-sm text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                Next →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const PROCESS_STEPS = [
+  [
+    "01",
+    "Discovery & Architecture",
+    "We audit the offer, buyer journey, and existing tools to define the right web and automation architecture.",
+  ],
+  [
+    "02",
+    "Interface & Engineering",
+    "We build responsive, accessible Next.js experiences with clear hierarchy and maintainable code.",
+  ],
+  [
+    "03",
+    "CRM & AI Wiring",
+    "We connect capture flows to CRM, spreadsheets, notifications, and practical AI workflows.",
+  ],
+  [
+    "04",
+    "Verification & Launch",
+    "We verify submissions, responsive behavior, accessibility states, and operational handoff.",
+  ],
+] as const;
+
 export function ProcessSection() {
   return (
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="scroll-reveal relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-6 sm:p-10 lg:p-12">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
-            How We Work
-          </p>
-          <h2
-            id="process-heading"
-            className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl"
-          >
-            From Architecture to Verified Launch
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-300">
-            A transparent four-stage delivery workflow built for reliability,
-            maintainability, and clean handoff.
-          </p>
-        </div>
-
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((item) => (
-            <li
-              key={item.step}
-              className="rounded-2xl border border-white/10 bg-[#050918]/80 p-6"
-            >
-              <span className="inline-block bg-gradient-to-r from-cyan-400 to-fuchsia-400 bg-clip-text text-2xl font-bold text-transparent">
-                {item.step}
+      <div className="mx-auto max-w-7xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+          How we work
+        </p>
+        <h2
+          id="process-heading"
+          className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl"
+        >
+          From focused architecture to dependable launch.
+        </h2>
+        <ol className="mt-12 grid overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+          {PROCESS_STEPS.map(([step, title, description]) => (
+            <li key={step} className="min-h-[260px] bg-[#090d20]/95 p-7 sm:p-8">
+              <span className="text-xs font-semibold tracking-[0.18em] text-cyan-300">
+                {step}
               </span>
-              <h3 className="mt-3 text-lg font-semibold text-white">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                {item.description}
+              <h3 className="mt-8 text-xl font-semibold text-white">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-300">
+                {description}
               </p>
             </li>
           ))}
@@ -452,58 +1123,65 @@ export function ProcessSection() {
 }
 
 export function AboutSection() {
+  const pillars = [
+    [
+      "Integrated growth",
+      "Strategy, website, acquisition, and automation planned as one system.",
+    ],
+    [
+      "Modern development",
+      "Maintainable Next.js implementations with responsive, accessible interfaces.",
+    ],
+    [
+      "Automation-focused",
+      "Practical workflows that reduce manual handoffs and improve consistency.",
+    ],
+    [
+      "Continuous improvement",
+      "Clear measurement and thoughtful iteration based on real usage.",
+    ],
+  ] as const;
+
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="scroll-reveal relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-400">
-            About AI Growth Agency
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-300">
+            About the agency
           </p>
           <h2
             id="about-heading"
-            className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+            className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl"
           >
-            Built by Web Engineers &amp; Automation Specialists
+            Engineering credibility into every digital touchpoint.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-slate-300">
-            AI Growth Agency bridges the gap between high-impact visual
-            storytelling and dependable revenue infrastructure. Rather than
-            shipping disconnected landing pages or fragile workarounds, we
-            engineer full-stack web experiences where every 3D interaction, form
-            validation, CRM sync, and AI workflow works together cleanly.
+          <p className="mt-6 max-w-xl text-base leading-8 text-slate-300">
+            AI Growth Agency bridges premium visual storytelling with dependable
+            business infrastructure. We design each engagement around the
+            complete journey—from first impression, to qualified inquiry, to a
+            more efficient internal workflow.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-fuchsia-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(34,211,238,0.25)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              Discuss Your Project
-            </a>
-            <a
-              href="#services"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              Explore Capabilities
-            </a>
-          </div>
+          <a
+            href="#contact"
+            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+          >
+            Discuss your project
+          </a>
         </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5">
-          {AGENCY_PILLARS.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="rounded-2xl border border-white/10 bg-[#080d21]/75 p-5 backdrop-blur-md"
-            >
-              <h3 className="text-base font-semibold text-white">
-                {pillar.title}
+        <div className="grid gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2">
+          {pillars.map(([title, body], index) => (
+            <div key={title} className="min-h-[190px] bg-[#090d20]/95 p-6">
+              <span className="text-[10px] font-semibold tracking-[0.18em] text-slate-500">
+                0{index + 1}
+              </span>
+              <h3 className="mt-5 text-base font-semibold text-white">
+                {title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                {pillar.body}
-              </p>
+              <p className="mt-3 text-sm leading-7 text-slate-300">{body}</p>
             </div>
           ))}
         </div>
@@ -514,78 +1192,40 @@ export function AboutSection() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#030612] px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+    <footer className="border-t border-white/[0.08] bg-[#030612] px-4 pt-14 sm:px-6 lg:px-8 lg:pt-16">
+      <div className="mx-auto grid max-w-7xl gap-10 pb-12 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <a
-            href="#home"
-            className="rounded text-lg font-semibold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-          >
-            AI Growth{" "}
-            <span className="bg-gradient-to-r from-cyan-400 to-fuchsia-400 bg-clip-text text-transparent">
-              Agency
-            </span>
+          <a href="#home" className="text-xl font-semibold text-white">
+            AI Growth <span className="text-cyan-300">Agency</span>
           </a>
-          <p className="mt-2 text-sm text-slate-400">
-            3D Web Experiences, Lead Generation &amp; AI Business Automation.
+          <p className="mt-3 max-w-md text-sm leading-6 text-slate-400">
+            Premium websites, lead-generation systems, and AI business
+            automation.
           </p>
         </div>
-
         <nav aria-label="Footer navigation">
           <ul className="flex flex-wrap gap-6 text-sm text-slate-300">
-            <li>
-              <a
-                href="#home"
-                className="rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                Home
-              </a>
-            </li>
-            <li>
-              <a
-                href="#services"
-                className="rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                Services
-              </a>
-            </li>
-            <li>
-              <a
-                href="#portfolio"
-                className="rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                Portfolio
-              </a>
-            </li>
-            <li>
-              <a
-                href="#process"
-                className="rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                Process
-              </a>
-            </li>
-            <li>
-              <a
-                href="#about"
-                className="rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                className="rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                Contact
-              </a>
-            </li>
-
+            {[
+              "Home",
+              "Services",
+              "Portfolio",
+              "Process",
+              "About",
+              "Contact",
+            ].map((label) => (
+              <li key={label}>
+                <a
+                  href={`#${label.toLowerCase()}`}
+                  className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
             <li>
               <a
                 href="/admin/login"
-                className="rounded hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 Admin Login
               </a>
@@ -593,9 +1233,8 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-
-      <div className="mx-auto mt-8 max-w-7xl border-t border-white/10 pt-6 text-xs text-slate-500">
-        © 2026 AI Growth Agency. All rights reserved.
+      <div className="mx-auto flex max-w-7xl border-t border-white/[0.08] py-6 text-xs text-slate-500">
+        © AI Growth Agency
       </div>
     </footer>
   );

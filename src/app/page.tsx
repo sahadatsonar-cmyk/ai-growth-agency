@@ -3,6 +3,7 @@ import { Navbar } from "@/components/home/Navbar";
 import { CinematicHeroSection } from "@/components/home/CinematicHeroSection";
 import {
   ServiceHighlights,
+  FeaturedProjectsSection,
   PortfolioSection,
   ProcessSection,
   AboutSection,
@@ -10,15 +11,15 @@ import {
 } from "@/components/home/AgencySections";
 
 const HERO_CAPABILITY_STRIP = [
-  { label: "Interactive 3D Web", detail: "Three.js & React Three Fiber" },
-  { label: "Lead Generation", detail: "High-Intent Conversion Funnels" },
-  { label: "AI Automation", detail: "Smart Lead & Ops Workflows" },
-  { label: "CRM Integration", detail: "Sheets, Email & API Sync" },
+  { index: "01", label: "Website Development", detail: "Premium responsive experiences" },
+  { index: "02", label: "Lead Generation", detail: "Qualified acquisition systems" },
+  { index: "03", label: "AI Automation", detail: "Operational workflows with AI" },
+  { index: "04", label: "CRM Integration", detail: "Connected revenue infrastructure" },
 ];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#040714] text-slate-100 selection:bg-cyan-500/30 selection:text-white">
+    <div className="min-h-screen overflow-x-clip bg-[#050816] text-slate-100 selection:bg-cyan-300/30 selection:text-white">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
@@ -28,30 +29,33 @@ export default function HomePage() {
 
       <Navbar />
 
-      <main id="main-content" className="relative">
-        {/* Global ambient background gradients */}
+      <main id="main-content" className="relative" tabIndex={-1}>
+        {/* Global ambient background treatment */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_15%_15%,rgba(34,211,238,0.12),transparent_38%),radial-gradient(circle_at_85%_20%,rgba(217,70,239,0.11),transparent_40%),radial-gradient(circle_at_50%_80%,rgba(59,130,246,0.09),transparent_45%)]"
+          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_18%,rgba(34,211,238,0.08),transparent_32%),radial-gradient(circle_at_88%_22%,rgba(124,58,237,0.07),transparent_34%),linear-gradient(180deg,#050816_0%,#070a1a_55%,#050816_100%)]"
         />
 
-        {/* Pinned Cinematic Hero Section */}
+        {/* Cinematic 2D Hero Section */}
         <section id="home" aria-labelledby="hero-heading" className="relative">
           <CinematicHeroSection />
 
-          {/* 4-Card Capability Strip transitioning into Services */}
-          <div className="relative px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pb-24">
+          {/* Capability strip */}
+          <div className="relative px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pb-20">
             <div className="mx-auto max-w-7xl">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] shadow-[0_24px_80px_rgba(2,6,23,0.24)] backdrop-blur-sm sm:grid-cols-2 lg:grid-cols-4">
                 {HERO_CAPABILITY_STRIP.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-2xl border border-white/10 bg-[#080d21]/70 px-5 py-4 backdrop-blur-md"
+                    className="group border-b border-white/[0.07] px-5 py-5 last:border-b-0 sm:[&:nth-child(2)]:border-r-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0"
                   >
-                    <p className="text-sm font-semibold text-white">
-                      {item.label}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">{item.detail}</p>
+                    <div className="flex items-start gap-4">
+                      <span className="text-xs font-semibold tracking-[0.18em] text-cyan-300/70">{item.index}</span>
+                      <div>
+                        <p className="text-sm font-semibold text-white">{item.label}</p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{item.detail}</p>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -89,7 +93,27 @@ export default function HomePage() {
           />
         </section>
 
+        <section aria-label="Growth engine" className="scroll-reveal px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
+          <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.025] md:grid-cols-3">
+            {[
+              ["01", "ATTRACT", "Premium website development", "Build a clear, credible first impression."],
+              ["02", "CONVERT", "Lead generation and paid media", "Turn qualified attention into actionable inquiries."],
+              ["03", "AUTOMATE", "AI automation and CRM systems", "Connect follow-up and internal operations."],
+            ].map(([index, label, title, description], position) => (
+              <article key={label} className={`p-7 sm:p-8 ${position < 2 ? "border-b border-white/[0.08] md:border-b-0 md:border-r" : ""}`}>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold tracking-[0.18em] text-cyan-300">{index}</span>
+                  <span className="text-[10px] font-bold tracking-[0.18em] text-slate-500">{label}</span>
+                </div>
+                <h2 className="mt-7 text-xl font-semibold text-white">{title}</h2>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <ServiceHighlights />
+        <FeaturedProjectsSection />
         <PortfolioSection />
         <ProcessSection />
         <AboutSection />
@@ -98,29 +122,41 @@ export default function HomePage() {
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className="relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+          className="scroll-reveal relative scroll-mt-24 overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
         >
-          <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-[#080d21]/80 p-6 shadow-[0_0_50px_rgba(34,211,238,0.08)] backdrop-blur-xl sm:p-10">
-            <div className="mb-8 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
-                Start a Conversation
-              </p>
-              <h2
-                id="contact-heading"
-                className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl"
-              >
-                Ready to Build Your{" "}
-                <span className="bg-gradient-to-r from-cyan-400 to-fuchsia-400 bg-clip-text text-transparent">
-                  Growth Engine?
-                </span>
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Share your goals below. Every inquiry is routed directly into
-                our lead pipeline for fast follow-up.
-              </p>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/[0.06] blur-[100px]"
+          />
+          <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[linear-gradient(145deg,rgba(12,18,43,0.96),rgba(7,10,26,0.98))] shadow-[0_30px_100px_rgba(2,6,23,0.38)] lg:grid-cols-[0.82fr_1.18fr]">
+            <div className="flex flex-col justify-between border-b border-white/[0.08] p-7 sm:p-10 lg:border-b-0 lg:border-r lg:p-12">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+                  Start a Conversation
+                </p>
+                <h2
+                  id="contact-heading"
+                  className="mt-4 max-w-lg text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
+                >
+                  Build the growth system your next stage demands.
+                </h2>
+                <p className="mt-5 max-w-md text-sm leading-7 text-slate-300 sm:text-base">
+                  Tell us what you are building, converting, or automating. We
+                  will map the fastest credible path from idea to launch.
+                </p>
+              </div>
+              <div className="mt-10 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-6">
+                {["Attract", "Convert", "Automate"].map((value) => (
+                  <div key={value}>
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">{value}</span>
+                    <span className="mt-2 block h-px w-8 bg-gradient-to-r from-cyan-400 to-fuchsia-400" />
+                  </div>
+                ))}
+              </div>
             </div>
-
-            <ContactForm />
+            <div className="p-7 sm:p-10 lg:p-12">
+              <ContactForm />
+            </div>
           </div>
         </section>
       </main>

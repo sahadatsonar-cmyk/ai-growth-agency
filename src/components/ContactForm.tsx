@@ -74,7 +74,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
       {/* Honeypot field for basic spam detection */}
       <div className="hidden" aria-hidden="true">
         <label>
@@ -83,10 +83,10 @@ export default function ContactForm() {
         </label>
       </div>
 
-      <div>
+      <div className="sm:col-span-2">
         <label
           htmlFor="contact-name"
-          className="mb-2 block text-sm font-medium"
+          className="mb-2 block text-sm font-medium text-slate-200"
         >
           Full Name
         </label>
@@ -97,14 +97,14 @@ export default function ContactForm() {
           placeholder="Enter your name"
           maxLength={100}
           required
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-cyan-400"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.055] px-4 py-3.5 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
         />
       </div>
 
       <div>
         <label
           htmlFor="contact-email"
-          className="mb-2 block text-sm font-medium"
+          className="mb-2 block text-sm font-medium text-slate-200"
         >
           Email Address
         </label>
@@ -115,14 +115,14 @@ export default function ContactForm() {
           placeholder="you@example.com"
           maxLength={150}
           required
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-cyan-400"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.055] px-4 py-3.5 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
         />
       </div>
 
       <div>
         <label
           htmlFor="contact-business"
-          className="mb-2 block text-sm font-medium"
+          className="mb-2 block text-sm font-medium text-slate-200"
         >
           Business Name
         </label>
@@ -132,14 +132,14 @@ export default function ContactForm() {
           name="business"
           placeholder="Your business name"
           maxLength={150}
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-cyan-400"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.055] px-4 py-3.5 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
         />
       </div>
 
       <div>
         <label
           htmlFor="contact-service"
-          className="mb-2 block text-sm font-medium"
+          className="mb-2 block text-sm font-medium text-slate-200"
         >
           Service Required
         </label>
@@ -148,23 +148,26 @@ export default function ContactForm() {
           name="service"
           required
           defaultValue=""
-          className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 outline-none focus:border-cyan-400"
+          className="w-full rounded-xl border border-white/10 bg-[#0d1329] px-4 py-3.5 text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
         >
           <option value="" disabled>
             Select a service
           </option>
           <option>Website Development</option>
-          <option>3D Website Design</option>
           <option>Lead Generation</option>
           <option>AI Automation</option>
+          <option>CRM Integration</option>
+          <option>Paid Media Ads</option>
+          <option>Data Analysis</option>
+          <option>AI Video Generation &amp; Editing</option>
           <option>Other</option>
         </select>
       </div>
 
-      <div>
+      <div className="sm:col-span-2">
         <label
           htmlFor="contact-message"
-          className="mb-2 block text-sm font-medium"
+          className="mb-2 block text-sm font-medium text-slate-200"
         >
           Project Details
         </label>
@@ -175,26 +178,26 @@ export default function ContactForm() {
           maxLength={3000}
           placeholder="Tell us about your project..."
           required
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-cyan-400"
+          className="w-full resize-y rounded-xl border border-white/10 bg-white/[0.055] px-4 py-3.5 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-xl bg-cyan-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+        className="sm:col-span-2 min-h-12 rounded-xl bg-gradient-to-r from-cyan-600 via-blue-700 to-violet-700 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(37,99,235,0.16)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a1a] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "Sending..." : "Send Message"}
       </button>
 
       {status === "success" && (
-        <p role="status" className="text-sm text-green-400">
+        <p role="status" className="sm:col-span-2 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
           Thank you! Your message has been submitted successfully.
         </p>
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="sm:col-span-2 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">
           {error}
         </p>
       )}

@@ -3,6 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 200ms;
+  --duration-base: 350ms;
+  --duration-slow: 700ms;
 }
 
 @theme inline {
@@ -20,9 +25,456 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #050816;
+  color: #f1f5f9;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================================
+   Hero Atmospheric Layers
+   ========================================================= */
+
+.hero-space-backdrop {
+  background: linear-gradient(132deg, #030611 0%, #071127 52%, #050816 100%);
+}
+
+.hero-nebula {
+  background:
+    radial-gradient(
+      ellipse at 72% 26%,
+      rgba(45, 136, 255, 0.36),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 82% 56%,
+      rgba(139, 92, 246, 0.3),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 56% 78%,
+      rgba(34, 211, 238, 0.22),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 24% 30%,
+      rgba(56, 189, 248, 0.14),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 14% 48%,
+      rgba(59, 130, 246, 0.16),
+      transparent 28%
+    );
+}
+
+.hero-starfield {
+  background-image:
+    radial-gradient(
+      1px 1px at 9% 21%,
+      rgba(224, 245, 255, 0.85) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 18% 72%,
+      rgba(194, 219, 255, 0.7) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 29% 38%,
+      rgba(224, 245, 255, 0.6) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 38% 16%,
+      rgba(224, 245, 255, 0.75) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 51% 62%,
+      rgba(165, 243, 252, 0.7) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 62% 24%,
+      rgba(224, 245, 255, 0.78) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 74% 81%,
+      rgba(221, 214, 254, 0.7) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 84% 17%,
+      rgba(194, 219, 255, 0.8) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 91% 69%,
+      rgba(224, 245, 255, 0.7) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 94% 34%,
+      rgba(186, 230, 253, 0.75) 99%,
+      transparent
+    );
+  opacity: 0.78;
+}
+
+.hero-starfield-twinkle {
+  background-image:
+    radial-gradient(
+      1.5px 1.5px at 15% 44%,
+      rgba(165, 243, 252, 0.85) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 44% 28%,
+      rgba(224, 245, 255, 0.85) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 68% 14%,
+      rgba(221, 214, 254, 0.85) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 79% 52%,
+      rgba(186, 230, 253, 0.85) 99%,
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 34% 84%,
+      rgba(196, 181, 253, 0.8) 99%,
+      transparent
+    );
+  opacity: 0.55;
+}
+
+.hero-vignette {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 6, 17, 0.74),
+      rgba(3, 6, 17, 0.36) 44%,
+      transparent 84%
+    ),
+    linear-gradient(180deg, rgba(3, 6, 17, 0.2), transparent 45%, #050816 100%);
+}
+
+@media (max-width: 767px) {
+  .hero-vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 6, 17, 0.14),
+      rgba(3, 6, 17, 0.4) 58%,
+      #050816 100%
+    );
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 88%);
+}
+
+@keyframes hero-nebula-drift {
+  from {
+    transform: translate3d(-1%, -0.5%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.2%, 0.8%, 0) scale(1.04);
+  }
+}
+
+@keyframes hero-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-nebula {
+    animation: hero-nebula-drift 32s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-starfield-twinkle {
+    animation: hero-star-twinkle 7s ease-in-out infinite;
+  }
+}
+
+/* =========================================================
+   Global CSS Motion Foundation
+   ========================================================= */
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-blur-reveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-text-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 102%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes motion-float-slow {
+  0%,
+  100% {
+    translate: 0 0 0;
+  }
+  50% {
+    translate: 0 -6px 0;
+  }
+}
+
+@keyframes motion-float-alt {
+  0%,
+  100% {
+    translate: 0 0 0;
+  }
+  50% {
+    translate: 0 6px 0;
+  }
+}
+
+@keyframes motion-core-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 32px rgba(34, 211, 238, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  50% {
+    box-shadow:
+      0 0 46px rgba(139, 92, 246, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+}
+
+.motion-gradient-text {
+  background-image: linear-gradient(
+    110deg,
+    #67e8f9 0%,
+    #bae6fd 35%,
+    #a78bfa 70%,
+    #22d3ee 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.motion-glow-soft {
+  box-shadow:
+    0 0 28px rgba(34, 211, 238, 0.14),
+    0 12px 32px rgba(2, 6, 23, 0.45);
+}
+
+.motion-btn {
+  transition-property:
+    transform, box-shadow, background-color, border-color, color;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-cinematic);
+}
+
+.motion-btn:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.motion-btn:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.motion-card {
+  transition-property:
+    transform, translate, box-shadow, border-color, background-color;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-cinematic);
+}
+
+.motion-card:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+.motion-border-glow {
+  position: relative;
+}
+
+.motion-border-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.32),
+    rgba(139, 92, 246, 0.18) 50%,
+    rgba(255, 255, 255, 0.08)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-cinematic);
+}
+
+.motion-border-glow:hover::before {
+  opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-fade-in {
+    animation: motion-fade-in var(--duration-slow) var(--ease-cinematic) both;
+  }
+
+  .motion-fade-up {
+    animation: motion-fade-up var(--duration-slow) var(--ease-cinematic) both;
+  }
+
+  .motion-blur-reveal {
+    animation: motion-blur-reveal var(--duration-slow) var(--ease-cinematic)
+      both;
+  }
+
+  .motion-text-reveal {
+    animation: motion-text-reveal 750ms var(--ease-cinematic) both;
+  }
+
+  .motion-gradient-text {
+    animation: motion-gradient-shift 9s ease-in-out infinite;
+  }
+
+  .motion-float-slow {
+    animation: motion-float-slow 7.5s ease-in-out infinite;
+  }
+
+  .motion-float-alt {
+    animation: motion-float-alt 8.5s ease-in-out infinite;
+  }
+
+  .motion-core-pulse {
+    animation: motion-core-pulse 6s ease-in-out infinite;
+  }
+
+  .motion-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .motion-delay-150 {
+    animation-delay: 150ms;
+  }
+
+  .motion-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .motion-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .motion-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+/* =========================================================
+   Existing Scroll, Portfolio & Admin Animations (Preserved)
+   ========================================================= */
+
+@keyframes section-reveal {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes project-detail-enter {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-reveal {
+      animation: section-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+.portfolio-project-transition {
+  animation: project-detail-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Admin Dashboard entrance animations */
@@ -59,9 +511,31 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .admin-fade-up {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
     animation: none !important;
-    opacity: 1 !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .scroll-reveal,
+  .portfolio-project-transition,
+  .admin-fade-up,
+  .motion-fade-in,
+  .motion-fade-up,
+  .motion-blur-reveal,
+  .motion-text-reveal,
+  .motion-float-slow,
+  .motion-float-alt {
+    animation: none !important;
     transform: none !important;
+    translate: none !important;
+    filter: none !important;
+    opacity: 1 !important;
   }
 }
